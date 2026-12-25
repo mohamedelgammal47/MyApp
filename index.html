@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>مساعد مستر محمد الجمال</title>
+    <meta name="description" content="تم تصميم التطبيق بواسطة مستر محمد الجمال — تطبيق تعليمي تفاعلي للسبورات الذكية لإنشاء وتوليد وحل الأسئلة والألعاب التنافسية وبنك الأسئلة." />
+    <meta property="og:title" content="مساعد مستر محمد الجمال" />
+    <meta property="og:description" content="تم تصميم التطبيق بواسطة مستر محمد الجمال — تطبيق تعليمي تفاعلي للسبورات الذكية لإنشاء وتوليد وحل الأسئلة والألعاب التنافسية وبنك الأسئلة." />
+    
+    <!-- PWA & Mobile Standalone Configuration -->
+    <meta name="theme-color" content="#0174E9" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="مساعد مستر محمد الجمال" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=4" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/pwa-192x192.png?v=4" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/pwa-512x512.png?v=4" />
+    <link rel="shortcut icon" href="/favicon.ico?v=4" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=4" />
+    <script>
+      window.__deferredPwaPrompt = null;
+      window.addEventListener('beforeinstallprompt', function (e) {
+        e.preventDefault();
+        window.__deferredPwaPrompt = e;
+      });
+    </script>
+    
+    <!-- Core UI Google Fonts (non-render-blocking so first paint is instant even on slow school Wi-Fi) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@500;600;700&family=Lalezar&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" crossorigin="anonymous">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@500;600;700&family=Lalezar&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet" crossorigin="anonymous"></noscript>
+  </head>
+  <body class="overflow-hidden bg-[rgb(var(--color-bg))] text-[rgb(var(--c-text))] font-sans antialiased">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

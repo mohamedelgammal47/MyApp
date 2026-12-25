@@ -1,0 +1,90 @@
+{
+  "$schema": "https://firebase.google.com/schemas/firestore-blueprint.json",
+  "entities": {
+    "quizzes": {
+      "title": "Quizzes",
+      "description": "Saved and created classroom quizzes and exams",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "questions": { "type": "array" },
+        "meta": { "type": "object" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["name", "questions"]
+    },
+    "sessions": {
+      "title": "Sessions",
+      "description": "Classroom session game results and records",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "quizName": { "type": "string" },
+        "mode": { "type": "string" },
+        "players": { "type": "array" },
+        "createdAt": { "type": "string" }
+      }
+    },
+    "bank_lessons": {
+      "title": "Bank Lessons",
+      "description": "Educational curriculum lessons and question bank categories",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "gradeId": { "type": "string" },
+        "termId": { "type": "string" },
+        "title": { "type": "string" },
+        "unit": { "type": "string" },
+        "createdAt": { "type": "string" }
+      }
+    },
+    "bank_questions": {
+      "title": "Bank Questions",
+      "description": "Questions stored in curriculum bank",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "lessonId": { "type": "string" },
+        "text": { "type": "string" },
+        "type": { "type": "string" },
+        "answer": { "type": "string" },
+        "createdAt": { "type": "string" }
+      }
+    },
+    "deleted_records": {
+      "title": "Deleted Records",
+      "description": "Tombstones for deleted quizzes and resources to prevent resurrection across synced devices",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "table": { "type": "string" },
+        "recordId": { "type": "string" },
+        "deletedAt": { "type": "string" }
+      }
+    }
+  },
+  "firestore": {
+    "/quizzes/{quizId}": {
+      "schema": "#/entities/quizzes",
+      "description": "Saved and created classroom quizzes and exams"
+    },
+    "/sessions/{sessionId}": {
+      "schema": "#/entities/sessions",
+      "description": "Classroom session game results and records"
+    },
+    "/bank_lessons/{lessonId}": {
+      "schema": "#/entities/bank_lessons",
+      "description": "Curriculum bank lessons"
+    },
+    "/bank_questions/{questionId}": {
+      "schema": "#/entities/bank_questions",
+      "description": "Curriculum bank questions"
+    },
+    "/deleted_records/{recordId}": {
+      "schema": "#/entities/deleted_records",
+      "description": "Tombstone records for deleted resources"
+    }
+  }
+}
